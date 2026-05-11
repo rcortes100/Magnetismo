@@ -1,0 +1,998 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Beamer Presentation
+% LaTeX Template
+% Version 1.0 (10/11/12)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%---------------------------------------------------------------------------------------------------------------
+%---5----10---15---20---25---30---35---40---45---50---55---60---65---70---75---80---85---90---95---100--105--110
+%---------------------------------------------------------------------------------------------------------------
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+%\documentclass[11pt]{beamer}
+\documentclass[
+xcolor=table,   % Opcion para tener tablas con colores alternados
+%handout, 	     % Deactivate animations and overlays
+11pt]{beamer} 
+
+\mode<presentation> {
+
+% The Beamer class comes with a number of default slide themes
+% which change the colors and layouts of slides. Below this is a list
+% of all the themes, uncomment each in turn to see what they look like.
+
+%\usetheme{default}
+%\usetheme{AnnArbor}
+%\usetheme{Antibes}
+%\usetheme{Bergen}
+%\usetheme{Berkeley}
+%\usetheme{Berlin}
+%\usetheme{Boadilla}
+%\usetheme{CambridgeUS}
+%\usetheme{Copenhagen}
+%\usetheme{Darmstadt}
+%\usetheme{Dresden}
+%\usetheme{Frankfurt}
+%\usetheme{Goettingen}
+%\usetheme{Hannover}
+%\usetheme{Ilmenau}
+%\usetheme{JuanLesPins}
+%\usetheme{Luebeck}
+\usetheme{Madrid}
+%\usetheme{Malmoe}
+%\usetheme{Marburg}
+%\usetheme{Montpellier}
+%\usetheme{PaloAlto}
+%\usetheme{Pittsburgh}
+%\usetheme{Rochester}
+%\usetheme{Singapore}
+%\usetheme{Szeged}
+%\usetheme{Warsaw}
+
+% As well as themes, the Beamer class has a number of color themes
+% for any slide theme. Uncomment each of these in turn to see how it
+% changes the colors of your current slide theme.
+
+%\usecolortheme{albatross}
+%\usecolortheme{beaver}
+%\usecolortheme{beetle}
+%\usecolortheme{crane}
+%\usecolortheme{dolphin}
+%\usecolortheme{dove}
+%\usecolortheme{fly}
+%\usecolortheme{lily}
+%\usecolortheme{orchid}
+%\usecolortheme{rose}
+%\usecolortheme{seagull}
+%\usecolortheme{seahorse}
+%\usecolortheme{whale}
+%\usecolortheme{wolverine}
+
+% Custom color theme
+\definecolor{SuperPurple}{rgb}{0.5, 0.0, 0.5}
+\usecolortheme[named=SuperPurple]{structure}
+
+%\setbeamertemplate{footline} % To remove the footer line in all slides uncomment this line
+%\setbeamertemplate{footline}[page number] % To replace the footer line in all slides with a simple slide count uncomment this line
+
+%\setbeamertemplate{navigation symbols}{} % To remove the navigation symbols from the bottom of all slides uncomment this line
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,mexico]{babel}
+
+\usepackage{graphicx} 	% Allows including images
+\usepackage{booktabs} 	% Allows the use of \toprule, \midrule and \bottomrule in tables
+\usepackage{color} 		% Allows to change color of the text
+\newcommand{\tabitem}{~~\llap{\textbullet}~~}  % Permite usar items dentro de tablas
+
+\usepackage[style=authoryear]{biblatex}  %Para la bibliografía
+\addbibresource{referencias/biblio.bbl}
+
+%Integración con ads
+\def \apj {Astrophysical Journal} 	%Número de binarias en nuestro catálogo
+\def \mnras {Monthly Notices of the Royal Astronomical Society} 	%Número de binarias en nuestro catálogo
+\def \apjs {The Astrophysical Journal Supplement} 	%Número de binarias en nuestro catálogo
+\def \aap {Astronomy and Astrophysics}
+
+%%  USO DE TIKZ PARA CIRCUITOS
+\usepackage{tikz}
+\usepackage{circuitikz}
+\usetikzlibrary{arrows.meta}
+
+%Paquete de física
+%\usepackage{physics2}
+
+% Unidades del SI
+\usepackage{siunitx}
+
+%definiendo las calorias
+\DeclareSIUnit{\calorie}{cal}
+\DeclareSIUnit{\Calorie}{\kilo\calorie}
+\sisetup{per-mode=symbol}
+
+% Escribir isótopos químicos
+\usepackage{isotope}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title[Magnetismo] % Short title
+{Magnetismo} % Full title
+
+\author[Ricardo Adán Cortés M.]{Dr. Ricardo Ad\'an Cort\'es Mart\'in \\
+%\small{Departamento de Ingeniería y Ciencias}
+} % Your name
+\institute[ITESM-CCM] % Short institution Your institution as it will appear on the bottom of every slide, may be shorthand to save space
+{
+Instituto Tecnológico y de Estudios Superiores de Monterrey \\ Campus Ciudad de México \\ % Long institution
+\medskip
+\textit{ricardo.adan@tec.mx} % Your email address
+}
+%\date{\today} % Date, can be changed to a custom date
+\date{Semestre Feb-Jun 2025}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{Contenido} % Table of contents slide, comment this block out to remove it
+\tableofcontents % Throughout your presentation, if you choose to use \section{} and \subsection{} commands, these will automatically be printed on this slide as an overview of your presentation
+\end{frame}
+%----------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+%	PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{Unidades del Sistema Internacional}
+
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/si_units.png}
+        \end{figure}
+\end{frame}
+%---------------------------------------------------------
+
+\begin{frame}{Prefijos del SI}
+
+\begin{columns}[c]
+    \column{.5\textwidth} % Right column and width
+    \begin{table}[h]
+    \centering
+    \rowcolors{2}{blue!25}{white}
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{blue!50}
+    \textbf{Prefijo} & \textbf{Símbolo} & \textbf{Factor} \\ \hline
+    yotta & Y & $10^{24}$ \\ \hline
+    zetta & Z & $10^{21}$ \\ \hline
+    exa & E & $10^{18}$ \\ \hline
+    peta & P & $10^{15}$ \\ \hline
+    tera & T & $10^{12}$ \\ \hline
+    giga & G & $10^{9}$ \\ \hline
+    mega & M & $10^{6}$ \\ \hline
+    kilo & k & $10^{3}$ \\ \hline
+    hecto & h & $10^{2}$ \\ \hline
+    deca & da & $10^{1}$ \\ \hline
+    \end{tabular}
+    \end{table}
+
+    \column{.5\textwidth} % Right column and width
+    \begin{table}[h]
+    \centering
+    \rowcolors{2}{red!25}{white}
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \rowcolor{red!50}
+    \textbf{Prefijo} & \textbf{Símbolo} & \textbf{Factor} \\ \hline
+    deci & d & $10^{-1}$ \\ \hline
+    centi & c & $10^{-2}$ \\ \hline
+    mili & m & $10^{-3}$ \\ \hline
+    micro & $\mu$ & $10^{-6}$ \\ \hline
+    nano & n & $10^{-9}$ \\ \hline
+    pico & p & $10^{-12}$ \\ \hline
+    femto & f & $10^{-15}$ \\ \hline
+    atto & a & $10^{-18}$ \\ \hline
+    zepto & z & $10^{-21}$ \\ \hline
+    yocto & y & $10^{-24}$ \\ \hline
+    \end{tabular}
+    \end{table}
+\end{columns}
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Pregunta detonante}
+	
+\begin{alertblock}{Pregunta detonante}
+    ¿Cuál de los siguientes puede experimentar una fuerza cuando se le coloca en el campo magnético de un imán?
+    \begin{enumerate}
+    \item<1> Una carga eléctrica en reposo.
+    \item<1> Una carga eléctrica en movimiento.
+    \item<1> Una corriente eléctrica en un alambre.
+    \item<1> Otro imán.
+    \item<1> Todos los anteriores.
+    \end{enumerate}
+\end{alertblock}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Imanes y campos magnéticos}
+
+\begin{frame}{\insertsection}
+	\begin{columns}[c]
+		
+		\column{0.45\textwidth}
+
+		\begin{figure}
+		\includegraphics[width=\textwidth]{figuras/grecia.png}
+		\caption{Mapa de Grecia}
+		\end{figure}     
+		
+		\column{0.45\textwidth}
+
+		\begin{figure}
+		\includegraphics[width=0.8\textwidth]{figuras/magnesia.png}
+		\caption{Ubicación de Magnesia}
+		\end{figure}     
+		
+
+	\end{columns} 	
+	
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{\insertsection}
+    \begin{center}
+            \begin{figure}
+		\includegraphics[width=0.7\textwidth]{figuras/Magnetite.jpg}
+		\caption{La magnetita es un mineral de hierro constituido por óxido ferroso-diférrico (Fe2+Fe3+2O4).}
+		\end{figure}     
+    \end{center}
+
+	
+\end{frame}
+
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Fenomenología de los imanes}
+        \begin{itemize}
+            \item Se pueden identificar dos polos: el polo \textbf{norte}
+        y el polo \textbf{sur} (debido a que en una brújula se alinean aproximadamente con dichos polos geográficos).
+        \item Polos iguales se repelen, y polos opuestos se atraen.\\
+        \end{itemize}        
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        %\includegraphics[trim={izq down der up},clip,width=\textwidth] 
+        \includegraphics[trim={0cm 3cm 0cm 0cm},clip,width=\textwidth]{figuras/fig20-2.png}        
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Fenomenología de los imanes}
+        \begin{itemize}
+            \item Al romper un imán, se producen dos imanes con dos polos, y nunca se produce un imán con un sólo polo.
+            \item Empíricamente, se sabe que \textbf{los monopolos magnéticos no existen} (nunca se han observado).
+        \end{itemize}        
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        %\includegraphics[trim={izq down der up},clip,width=\textwidth] 
+        \includegraphics[trim={0cm 0cm 0cm 5cm},clip,width=\textwidth]{figuras/fig20-3.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Líneas de campo magnético}
+        Las líneas de campo marcan \textbf{la dirección en la que apuntaría el polo
+        norte de un imán de prueba.}
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        %\includegraphics[trim={izq down der up},clip,width=\textwidth]  
+        \includegraphics[trim={0cm 0cm 17cm 0cm},clip,width=0.7\textwidth]{figuras/fig20-4.png}
+        \includegraphics[trim={17cm 0cm 0cm 0cm},clip,width=0.7\textwidth]{figuras/fig20-4.png}        
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Campo magnético terrestre}
+        Debido a un \emph{efecto dínamo} dentro de la Tierra, ésta produce un campo magnético. Por ello, se comporta como si fuera un imán gigante, y un imán suspendido puede ser utilizado como una brújula.
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=0.8\textwidth]{figuras/fig20-5.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{exampleblock}{Ejercicio}
+            ¿En dónde es más intenso el campo magnético terrestre: en el ecuador o en los polos?
+        \end{exampleblock}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=0.8\textwidth]{figuras/fig20-5.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Campo magnético uniforme}
+        El campo magnético más sencillo de estudiar es un campo magnético uniforme. Se produce en el espacio entre dos polos opuestos (pueden ser del mismo imán, o de dos imanes diferentes).
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        %\includegraphics[trim={izq down der up},clip,width=\textwidth]  
+        \includegraphics[trim={0 0 0 4cm},clip,width=\textwidth]{figuras/fig20-7.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\section{Las corrientes eléctricas producen campos magnéticos}
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{block}{Relación del magnetismo con las corrientes eléctricas}
+        En 1820, Hans Christian Oersted demostró que al hacer circular una corriente eléctrica por un alambre, éste produce un campo magnético, que se puede determinar observando su interacción con los imanes permanentes.
+        \end{block}
+
+	\begin{figure}
+        \includegraphics[width=0.9\textwidth]{figuras/fig20-8.png}
+        \end{figure}  
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Campo magnético de un circuito cerrado}
+        Un circuito cerrado produce líneas de campo magnético que son idénticas a las que produce un imán permanente. La \textbf{regla de la mano derecha} determina cómo cruzan dichas líneas por el interior (y el exterior) del circuito.
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-9.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\begin{frame}{\insertsection}
+	\begin{exampleblock}{Ejercicio}
+	Un alambre recto conduce corriente directamente hacia usted. ¿En qué dirección rodean las líneas de campo magnético al alambre?		
+	\end{exampleblock}
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Fuerza sobre una corriente eléctrica}
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{block}{¿Cómo afecta un campo magnético sobre una corriente?}
+        Si las corrientes producen campos magnéticos que actúan sobre imanes, es de esperarse que un campo magnético a su vez actúe sobre una corriente, y es lo que se observa.
+        \end{block}
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-11.png}
+        \end{figure}
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Fuerza sobre una corriente}
+
+        La fuerza sobre el alambre, depende de la \textbf{magnitud de la corriente}, de la \textbf{longitud del alambre inmerso en el campo magnético}, y de la \textbf{magnitud del campo magnético}, además de la \textbf{orientación entre la corriente y el campo magnético:}
+        
+        \[
+        F=LIB\sin \theta
+        \]
+
+        o bien:
+
+        \[
+        \vec{F} = L (\vec{I} \times \vec{B})
+        \]
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-12.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\begin{frame}{\insertsection}
+	\begin{exampleblock}{Ejercicio}
+	Un alambre que conduce una corriente I es perpendicular a un campo magnético de magnitud B. Suponiendo una longitud de alambre fija, ¿cuál de los siguientes cambios dará por resultado una disminución de la fuerza sobre el alambre en un factor de 2?
+    \begin{enumerate}
+        \item Disminuir el ángulo de 90° a 45°
+        \item Disminuir el ángulo de 90° a 30°
+        \item Disminuir la corriente en el alambre a I/2
+        \item Disminuir la magnitud del campo magnético a B/2
+        \item Ninguna de las anteriores.
+    \end{enumerate}
+	\end{exampleblock}
+\end{frame}
+
+%---------------------------------------------------------
+\begin{frame}{\insertsection}
+    \begin{alertblock}{Unidad de campo magnético (SI)}
+        \[
+        B = \frac{F}{LI} = \frac{\mathrm{[N]}}{\mathrm{[m]}\mathrm{[A]}} = \mathrm{[Tesla]}
+        \]
+    \end{alertblock}
+
+    \begin{block}{En sistema CGS}
+        \[
+        \mathrm{Gauss} = 10^{-4} T
+        \]
+    \end{block}
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-12.png}
+        \end{figure}  
+    \column{.5\textwidth} % Left column and width
+        \begin{exampleblock}{Fuerza sobre un alambre}
+        Un alambre de longitud $l=12$cm por el que viaja una corriente de 30A, cruza por el campo magnético entre los polos de un imán de herradura, formando un ángulo de $60^\circ$.  Si la magnitud del campo es de $0.90$T, ¿cuál es la magnitud y dirección de la fuerza sobre el cable?
+
+		\pause
+		\begin{flushright}
+			\textbf{R. \qty{2.8}{\newton}}
+		\end{flushright}
+        
+        \end{exampleblock}        
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%---------------------------------------------------------
+\begin{frame}{\insertsection}
+    \begin{exampleblock}{Ejercicio}
+        Un cable de alta tensión porta una corriente de 30A, en un lugar donde es perpendicular al campo magnético terrestre, de magnitud de $0.5$G. ¿Cuál es la magnitud de la fuerza a lo largo de 100m del cable? 
+    \end{exampleblock}
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[height=0.8\textheight]{figuras/fig20-13.png}
+        \end{figure}  
+    \column{.5\textwidth} % Right column and width
+        \begin{exampleblock}{Balanza magnética}
+        Un circuito como el mostrado se puede utilizar para medir el campo magnético B. Si la fuerza con la que el circuito es jalado es de $3.48\times10^{-2}$N, cuando se aplica una corriente de 0.245A, ¿cuál es la magnitud del campo magnético?
+
+    \pause
+    \begin{flushright}
+	\textbf{R. \qty{1.42}{\tesla}}
+    \end{flushright}
+    
+        \end{exampleblock}
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.45\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig27-14.png}
+        \end{figure}  
+    \column{.45\textwidth} % Right column and width
+        \begin{exampleblock}{Fuerza magnética sobre un alambre semicircular.}
+        Un alambre rígido que conduce una corriente I, está formado por un semicírculo de radio R y
+        dos secciones rectas. El alambre está contenido en un plano perpendicular a un campo magnético
+        uniforme $B_0$. Ambas porciones rectas tienen una longitud l dentro del campo magnético.
+        Determine la fuerza neta sobre el alambre debido al campo magnético $B_0$ .
+
+    \pause
+    \begin{flushright}
+	\textbf{R. $\vec{F}=2IB_0R \hat{y}$}
+    \end{flushright}
+    
+        \end{exampleblock}
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\section{Fuerza sobre una carga eléctrica: Fuerza de Lorentz}
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Fuerza de Lorentz}
+
+        La fuerza que ejerce un campo magnético sobre un cable de corriente, en realidad proviene de que la fuerza se ejerce sobre los \textbf{portadores de carga} que conforman dicha corriente. Entonces, se puede observar que para una carga puntual en movimiento, la magnitud de la fuerza sobre la carga es:
+        \[
+        \vec{F} = qvB\sin{\theta}
+        \]
+        o bien:
+        \[
+        \vec{F} = q(\vec{v}\times \vec{B})
+        \]
+        
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[height=0.8\textheight]{figuras/fig20-14.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Fuerza de Lorentz}
+
+        Si además, existe un campo eléctrico externo, se añade la fuerza debida al campo eléctrico, entonces, la fuerza total sobre la carga es:
+        
+        \[
+        \vec{F} = q(\vec{E}+\vec{v}\times \vec{B})
+        \]
+        \end{block}
+
+        Ésta es la \textbf{Fuerza de Lorentz}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[height=0.8\textheight]{figuras/fig20-14.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%---------------------------------------------------------
+\begin{frame}{\insertsection}
+    \begin{exampleblock}{Ejemplo}
+        Una carga negativa -Q se coloca en reposo cerca de un imán. ¿La carga comenzará a moverse? ¿Sentirá una fuerza? ¿Y si la carga fuera positiva +Q?
+    \end{exampleblock}
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-15.png}
+        \end{figure}  
+    \column{.5\textwidth} % Right column and width
+        \begin{exampleblock}{Fuerza magnética sobre un protón}
+        Un protón con una rapidez de $5.0\times10^6$m/s siente una fuerza de $8.0\times10^{-14}$N hacia el oeste, cuando se mueve verticalmente hacia arriba (a). En cambio, cuando se mueve horizontalmente hacia el norte, la fuerza que experimenta es cero (b). Determine la magnitud y dirección del campo magnético en esta región.
+    \pause
+    \begin{flushright}
+	\textbf{R. \qty{0.10}{\tesla} hacia el norte}
+    \end{flushright}
+        
+        \end{exampleblock}
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{exampleblock}{Trayectoria de un electrón en un campo magnético uniforme}
+
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.45\textwidth} % Right column and width
+            Un electrón viaja a una velocidad de $2.0\times 10^7 m/s$ en un plano perpendicular a un campo magnético de 0.010T. Describe la trayectoria
+            cuantitativamente.
+            
+    \column{.45\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-16.png}
+        \end{figure}
+    \pause
+    \begin{flushright}
+	\textbf{R. circular con $r=\qty{1.1}{\centi \meter}$}
+    \end{flushright}        
+    \end{columns}      
+        \end{exampleblock}
+    
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Radio de Larmor}
+        \[
+        r = \frac{mv}{qB}
+        \]
+        \end{block}
+
+        \begin{block}{Frecuencia de ciclotrón}
+        Tiempo que tarda en dar una vuelta
+        \[
+        T = \frac{2 \pi r}{v} = \frac{2 \pi m}{qB}
+        \]
+        \[
+        f = \frac{1}{T} = \frac{qB}{2 \pi m}
+        \]
+        \end{block}
+        
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-16.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\begin{frame}{\insertsection}
+    \begin{exampleblock}{Frenado de partículas cargadas}
+        ¿Puede usarse un campo magnético para detener una sola partícula cargada, al igual que sucede cuando se
+emplea un campo eléctrico?
+    \end{exampleblock}
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+
+	\begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{figuras/tabla19-01-1.png}
+        \end{figure}  
+
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+
+	\begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{figuras/tabla19-01-2.png}
+        \end{figure}  
+
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{No olvidar}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+	% top vertical alignment
+	\column{.5\textwidth} % Right column and width
+	\begin{figure}
+	\includegraphics[width=\textwidth]{figuras/berlusconi}
+\end{figure}
+
+	\column{.5\textwidth} % Left column and width
+	\begin{figure}
+		\includegraphics[width=\textwidth]{figuras/regla-mano-derecha}
+	\end{figure}  
+\end{columns}   
+	
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{exampleblock}{Movimiento helicoidal}
+        ¿Cuál es la trayectoria de una partícula cargada cuando la velocidad no es completamente perpendicular al campo magnético?
+        \end{exampleblock}
+        
+	\begin{figure}
+        \includegraphics[width=0.5\textwidth]{figuras/fig20-17.png}
+        \end{figure}  
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{exampleblock}{Ejercicio}
+        ¿Cuál es el signo de la carga en la figura? ¿Cómo cambiaría el dibujo si se invierte el signo de la carga?
+        \end{exampleblock}
+        
+	\begin{figure}
+        \includegraphics[width=0.5\textwidth]{figuras/fig20-17.png}
+        \end{figure}  
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{block}{Aurora boreal (austral)}
+        Se debe a la interacción del viento solar con el campo magnético terrestre.
+        \end{block}
+        \pause
+        \begin{columns}[c]
+            \column{0.5\textwidth}
+            	\begin{figure}
+        \includegraphics[trim={0cm 12cm 0cm 0cm},clip,width=\textwidth]{figuras/auroraborealis.jpeg}
+        \end{figure}
+        
+            \column{0.5\textwidth}
+        \pause            
+            \begin{figure}
+        \includegraphics[trim={0cm 0cm 0cm 12cm},clip,width=\textwidth]{figuras/auroraborealis.jpeg}
+        \end{figure}  
+
+        \end{columns}
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+     
+        \includegraphics[trim={0cm 0cm 0cm 0cm},clip,width=\textwidth]{figuras/if_viento_sol_15122017.jpg}
+
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+        \begin{block}{Aurora boreal (austral)}
+        Se debe a la interacción del viento solar con el campo magnético terrestre.
+        \end{block}
+        
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+	\begin{figure}
+        \includegraphics[trim={0cm 0cm 16cm 0cm},clip,width=0.8\textwidth]{figuras/fig20-18.png} 
+        \end{figure}  
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=0.7\textwidth]{figuras/auroraborealis.jpg}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\section{Momento dipolar magnético}
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+
+    \begin{block}{Torca sobre un lazo de corriente}
+        \[
+        \tau = IAB\frac{b}{2} + IAB\frac{b}{2} = IabB = IAB
+        \]
+    \end{block}
+
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+    \column{.3\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[trim={0cm 18cm 0cm 3cm},clip,width=\textwidth]{figuras/fig20-32.png}
+        \end{figure}  
+    \column{.3\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[trim={0cm 10cm 0cm 15cm},clip,width=\textwidth]{figuras/fig20-32.png}
+        \end{figure}
+    \column{.3\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[trim={0cm 0cm 0cm 22.5cm},clip,width=\textwidth]{figuras/fig20-32.png}
+        \end{figure}          
+    \end{columns}
+    \begin{block}{Si tiene varios devanados}
+        \[
+        \tau = NIAB \sin \theta
+        \]
+        Definimos $\mathbf{\vec{\mu} = NIA}$ como el \textbf{momento de dipolo magnético.}
+        
+    \end{block}    
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+
+    \begin{exampleblock}{Torca sobre una bobina}
+        Una bobina circular de alambre tiene un diámetro de 20.0 cm y contiene 10 lazos. La corriente en cada lazo es de
+3.00 A y la bobina se coloca en un campo magnético externo de 2.00 T. Determine las torcas máxima y mínima que el campo ejerce sobre la bobina.
+    \end{exampleblock}
+
+
+\end{frame}
+%---------------------------------------------------------
+
+\section{Aplicaciones: Galvanómetros, motores y bocinas}
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Torcas en un galvanómetro}
+        Torca de la bobina:
+        \[
+        \tau = NIAB \sin \theta
+        \]
+        Torca del resorte:
+        \[
+        \tau_s = k \phi
+        \]
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-33.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+         \begin{block}{Torcas en un galvanómetro}
+        Cuando está en equilibrio:
+        \[
+        \tau = \tau_s
+        \]
+        Es decir:
+        \[
+        NIAB \sin \theta = k \phi
+        \]
+        O bien:
+        \[
+        \phi = \frac{NIAB \sin \theta}{k}
+        \]
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-34.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-35.png}
+        \end{figure}  
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-36.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Bocinas}
+        Las bocinas permiten convertir corrientes eléctricas en sonido. ¿Será que los micrófonos funcionan como una bocina al revés?
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=0.7\textwidth]{figuras/fig20-38.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\section{Descubrimiento y propiedades del electrón}
+
+\section{El Efecto Hall}
+
+\section*{Espectrómetro de masas}
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+    \begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+                        % top vertical alignment
+    \column{.5\textwidth} % Right column and width
+        \begin{block}{Fuerza de Lorentz}
+        Al pasar por el \textbf{selector de velocidad}:
+        \[v = \frac{E}{B}\]
+        La masa de la partícula cargada resulta ser:
+        \[
+        m = \frac{qB'r}{v} = \frac{qB'Br}{E}
+        \]
+        \end{block}
+    \column{.5\textwidth} % Left column and width
+	\begin{figure}
+        \includegraphics[width=\textwidth]{figuras/fig20-39.png}
+        \end{figure}  
+    \end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+%-----------------------------------------------------------  
+\begin{frame}{\insertsection}
+	\begin{columns}[c]  % The "c" option specifies centered vertical alignment while the "t" option is used for
+		% top vertical alignment
+		\column{.5\textwidth} % Right column and width
+		\begin{exampleblock}{Espectrometría de masas.}
+			
+			Se encuentra que átomos de carbono, de masa atómica 12.0 u están mezclados con otro elemento desconocido. En un espectrómetro de masas con B' fijo, el carbono describe una trayectoria con radio de 22.4 cm
+			y la trayectoria de la partícula desconocida tiene un radio de 26.2 cm. ¿Cuál es el elemento desconocido? Suponga que los iones de ambos elementos tienen la misma carga.
+			
+		\end{exampleblock}
+		\column{.5\textwidth} % Left column and width
+	\begin{figure}
+	\includegraphics[width=0.8\textwidth]{figuras/fig20-39.png}
+	\end{figure}
+	    \pause
+	\begin{flushright}
+		\textbf{R. $m_x=14.0 u$, probablemente sea nitrógeno 14, o carbono 14}
+	\end{flushright}        
+	\end{columns}      
+\end{frame}
+%---------------------------------------------------------
+
+\end{document}
